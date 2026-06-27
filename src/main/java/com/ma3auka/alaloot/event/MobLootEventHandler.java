@@ -2,6 +2,7 @@ package com.ma3auka.alaloot.event;
 
 import com.ma3auka.alaloot.AlaLoot;
 import com.ma3auka.alaloot.config.AlaLootConfig;
+import com.ma3auka.alaloot.util.DropChance;
 import com.ma3auka.alaloot.util.RandomItemHelper;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -85,15 +86,14 @@ public final class MobLootEventHandler {
 
     static boolean rollChance(Level level, Player player) {
         if (player == null) return false;
-        int xpLevel = player.experienceLevel;
-        if (xpLevel <= 0) return false;
-        double chance = Math.min(xpLevel, 100) / 100.0;
+        double chance = DropChance.forLevel(player.experienceLevel);
+        if (chance <= 0.0) return false;
         return level.getRandom().nextDouble() < chance;
     }
 
     public static double currentChance(Player player) {
         if (player == null) return 0.0;
-        return Math.min(player.experienceLevel, 100) / 100.0;
+        return DropChance.forLevel(player.experienceLevel);
     }
 
     public static double curseChance() {

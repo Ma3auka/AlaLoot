@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.1] — 2026-04-26
+
+### Changed
+- Local rebuild — confirms the existing master `enabled` toggle (server config, `[general].enabled`) covers all event handlers (Mob loot, Block loot). No source changes; this entry exists so the rebuilt jar visible in-game has a unique version label.
+
 ## [1.3.0] — 2026-04-25
 
 ### Added
