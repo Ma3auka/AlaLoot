@@ -12,6 +12,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] — 2026-08-30
+
+### Added
+- Fabric support. Ala Loot now ships as two jars built from one code base — `alaloot-fabric-26.2-1.4.0.jar` and `alaloot-neoforge-26.2-1.4.0.jar` — and behaves identically on both loaders.
+- Fabric config file at `config/alaloot.json`, with the same sections and keys as the NeoForge `alaloot-server.toml`.
+
+### Changed
+- Minecraft 26.2 (was 26.1.2). NeoForge 26.2.0.67, Fabric Loader 0.19.3, Fabric API 0.153.0+26.2, Java 25.
+- Display name is now written as **Ala Loot**, with a space, in the mod list on both loaders. The mod id is unchanged, so worlds and configs carry over.
+- Block classification no longer relies on the per-metal ore tags Minecraft 26.2 removed (`COAL_ORES`, `DIAMOND_ORES`, `EMERALD_ORES`, `LAPIS_ORES`, `REDSTONE_ORES`) or on `SAPLINGS`. Ores are matched by the `_ore` suffix and saplings by name, so deepslate variants and modded blocks are still classified.
+
+### Internal
+- All gameplay lives in a shared `common/` module compiled against plain Minecraft, with `fabric/` and `neoforge/` as thin adapters. Neither loader's API can reach shared code by accident.
+- NeoForge keeps using `LivingDropsEvent` and `BlockDropsEvent`. The Fabric API has no counterpart for either, so Fabric injects into the same vanilla methods those events are fired from — `LivingEntity.dropAllDeathLoot` and the six-argument `Block.dropResources`. Both injections restore the parts the NeoForge events leave alone: kill experience, and `spawnAfterBreak` for ore experience.
+- Config is declared once in `ConfigOption` and rendered into a NeoForge `ModConfigSpec` or a Fabric JSON file, so an option cannot exist on one loader only.
+- Unit tests grown from 13 to 47 cases, covering the take-over decision, the boss payout table and the config declaration itself.
+
 ## [1.3.1] — 2026-04-26
 
 ### Changed

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.ma3auka.alaloot.fabric.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "comment": "Fabric-only. These two injections stand in for NeoForge's LivingDropsEvent and BlockDropsEvent, which the Fabric API has no counterpart for. required:true on purpose: without them the Fabric jar would load and quietly do nothing at all.",
+  "mixins": [
+    "BlockDropsMixin",
+    "LivingEntityDropsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
