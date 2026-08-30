@@ -47,6 +47,12 @@ desktop.ini
 secrets/
 
 # Local notes & internal planning (not part of the public release)
+#
+# PRD.md and MOD_CONCEPT.md are deliberately NOT listed here any more. They were ignored back when
+# this folder was itself the public repository; since the studio moved to one private repository
+# plus public mirrors, ignoring them meant the mod's own design documents lived on the disk and
+# nowhere else - exactly what the private repository exists to prevent. They stay out of the public
+# mirror through docs/publishing/public_paths.txt, which excludes them by name.
 NOTES.md
 .notes/
 .local/
@@ -55,8 +61,6 @@ NOTES.md
 BEST_PRACTICES.md
 DEV_SETUP.md
 TECH_STACK.md
-MOD_CONCEPT.md
-PRD.md
 .alaloot-build.env
 neoforge-installer.jar.log
 
